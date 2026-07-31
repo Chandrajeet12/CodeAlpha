@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CodeAlpha Image Gallery</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial,Helvetica,sans-serif;
+}
+
+body{
+    background:#111;
+    color:#fff;
+}
+
+header{
+    text-align:center;
+    padding:30px;
+}
+
+header h1{
+    font-size:38px;
+    margin-bottom:10px;
+}
+
+header p{
+    color:#ccc;
+}
+
+.buttons{
+    text-align:center;
+    margin:20px;
+}
+
+.buttons button{
+    padding:10px 20px;
+    margin:5px;
+    border:none;
+    border-radius:25px;
+    cursor:pointer;
+    background:#333;
+    color:#fff;
+    transition:.3s;
+}
+
+.buttons button:hover,
+.buttons button.active{
+    background:#0077ff;
+}
+
+.gallery{
+    width:90%;
+    margin:auto;
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+    gap:20px;
+    padding-bottom:40px;
+}
+
+.image{
+    overflow:hidden;
+    border-radius:15px;
+    cursor:pointer;
+}
+
+.image img{
+    width:100%;
+    height:250px;
+    object-fit:cover;
+    transition:.4s;
+}
+
+.image:hover img{
+    transform:scale(1.1);
+}
+
+.lightbox{
+    position:fixed;
+    left:0;
+    top:0;
+    width:100%;
+    height:100%;
+    background:rgba(0,0,0,.9);
+    display:none;
+    justify-content:center;
+    align-items:center;
+    z-index:999;
+}
+
+.lightbox img{
+    max-width:90%;
+    max-height:80%;
+    border-radius:10px;
+}
+
+.close{
+    position:absolute;
+    right:30px;
+    top:20px;
+    font-size:40px;
+    cursor:pointer;
+}
+
+@media(max-width:600px){
+
+header h1{
+font-size:28px;
+}
+
+.image img{
+height:200px;
+}
+
+}
+</style>
+
+</head>
+
+<body>
+
+<header>
+
+<h1>Responsive Image Gallery</h1>
+
+<p>CodeAlpha Frontend Development Internship</p>
+
+</header>
+
+<div class="buttons">
+
+<button class="active" onclick="filterGallery('all',this)">All</button>
+
+<button onclick="filterGallery('nature',this)">Nature</button>
+
+<button onclick="filterGallery('city',this)">City</button>
+
+<button onclick="filterGallery('animals',this)">Animals</button>
+
+</div>
+
+<div class="gallery">
+
+<div class="image nature">
+<img src="https://picsum.photos/500/400?random=1">
+</div>
+
+<div class="image nature">
+<img src="https://picsum.photos/500/400?random=2">
+</div>
+
+<div class="image city">
+<img src="https://picsum.photos/500/400?random=3">
+</div>
+
+<div class="image city">
+<img src="https://picsum.photos/500/400?random=4">
+</div>
+
+<div class="image animals">
+<img src="https://picsum.photos/500/400?random=5">
+</div>
+
+<div class="image animals">
+<img src="https://picsum.photos/500/400?random=6">
+</div>
+
+</div>
+
+<div class="lightbox" id="lightbox">
+
+<span class="close">&times;</span>
+
+<img id="preview">
+
+</div>
+
+<script>
+
+const images = document.querySelectorAll(".image img");
+const lightbox = document.getElementById("lightbox");
+const preview = document.getElementById("preview");
+const closeBtn = document.querySelector(".close");
+
+images.forEach(img => {
+
+    img.addEventListener("click", () => {
+
+        preview.src = img.src;
+        lightbox.style.display = "flex";
+
+    });
+
+});
+
+closeBtn.addEventListener("click", () => {
+
+    lightbox.style.display = "none";
+
+});
+
+lightbox.addEventListener("click", (e) => {
+
+    if (e.target === lightbox) {
+
+        lightbox.style.display = "none";
+
+    }
+
+});
+
+function filterGallery(category, button) {
+
+    document.querySelectorAll(".buttons button").forEach(btn => {
+
+        btn.classList.remove("active");
+
+    });
+
+    button.classList.add("active");
+
+    document.querySelectorAll(".image").forEach(item => {
+
+        if (category === "all") {
+
+            item.style.display = "block";
+
+        } else {
+
+            if (item.classList.contains(category)) {
+
+                item.style.display = "block";
+
+            } else {
+
+                item.style.display = "none";
+
+            }
+
+        }
+
+    });
+
+}
+
+</script>
+
+</body>
+</html>
